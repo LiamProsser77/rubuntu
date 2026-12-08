@@ -23,6 +23,10 @@ const clock = document.getElementById("clock");
 
 let bootTimer;
 let highestWindowIndex = 10;
+let activeWindow = null;
+let draggingWindow = null;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
 
 function hideScreens() {
     bootScreen.hidden = true;
@@ -49,6 +53,14 @@ function startClock() {
 function showBootScreen() {
     clearTimeout(bootTimer);
     hideScreens();
+
+    bootScreen.replaceChildren();
+
+    const cursor = document.createElement("span");
+    cursor.className = "boot-cursor";
+    cursor.textContent = "_";
+
+    bootScreen.appendChild(cursor);
     bootScreen.hidden = false;
 
     bootTimer = setTimeout(() => {
@@ -108,7 +120,7 @@ async function hashPassword(password) {
         .join("");
 }
 
-setupForm.addEventListener("submit", async (event) => {
+setupForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const name = setupName.value.trim();
@@ -148,7 +160,7 @@ setupForm.addEventListener("submit", async (event) => {
     }
 });
 
-loginForm.addEventListener("submit", async (event) => {
+loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     loginError.textContent = "";
@@ -170,18 +182,52 @@ loginForm.addEventListener("submit", async (event) => {
     }
 });
 
-startButton.addEventListener("click", (event) => {
+startButton.addEventListener("click", event => {
     event.stopPropagation();
     startMenu.hidden = !startMenu.hidden;
 });
 
-document.addEventListener("click", (event) => {
+document.addEventListener("click", event => {
     if (
         startMenu &&
         !startMenu.contains(event.target) &&
         !startButton.contains(event.target)
     ) {
         startMenu.hidden = true;
+    }
+});
+
+function focusWindow(appWindow) {
+    if (!appWindow || !appWindow.isConnected) {
+        activeWindow = null;
+        return;
+    }
+
+    activeWindow = appWindow;
+    appWindow.style.zIndex = ++highestWindowIndex;
+}
+
+function closeActiveWindow() {
+    if (!activeWindow) {
+        return;
+    }
+
+    activeWindow.remove();
+    activeWindow = null;
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") {
+        return;
+    }
+
+    if (!startMenu.hidden) {
+        startMenu.hidden = true;
+        return;
+    }
+
+    if (activeWindow) {
+        closeActiveWindow();
     }
 });
 
@@ -198,14 +244,13 @@ function openApp(name) {
 
     if (existingWindow) {
         existingWindow.style.display = "flex";
-        existingWindow.style.zIndex = ++highestWindowIndex;
+        focusWindow(existingWindow);
         return;
     }
 
     const appWindow = document.createElement("section");
     appWindow.className = "app-window";
     appWindow.dataset.app = name;
-    appWindow.style.zIndex = ++highestWindowIndex;
 
     const titlebar = document.createElement("div");
     titlebar.className = "window-titlebar";
@@ -217,8 +262,13 @@ function openApp(name) {
     closeButton.textContent = "×";
     closeButton.setAttribute("aria-label", "Close window");
 
-    closeButton.addEventListener("click", () => {
+    closeButton.addEventListener("click", event => {
+        event.stopPropagation();
         appWindow.remove();
+
+        if (activeWindow === appWindow) {
+            activeWindow = null;
+        }
     });
 
     titlebar.append(title, closeButton);
@@ -230,11 +280,51 @@ function openApp(name) {
     desktop.appendChild(appWindow);
 
     appWindow.addEventListener("mousedown", () => {
-        appWindow.style.zIndex = ++highestWindowIndex;
+        focusWindow(appWindow);
     });
 
+    titlebar.addEventListener("mousedown", event => {
+        if (event.target === closeButton) {
+            return;
+        }
+
+        if (event.button !== 0) {
+            return;
+        }
+
+        focusWindow(appWindow);
+
+        const rect = appWindow.getBoundingClientRect();
+
+        draggingWindow = appWindow;
+        dragOffsetX = event.clientX - rect.left;
+        dragOffsetY = event.clientY - rect.top;
+
+        event.preventDefault();
+    });
+
+    focusWindow(appWindow);
     loadAppContent(name, content);
 }
+
+document.addEventListener("mousemove", event => {
+    if (!draggingWindow) {
+        return;
+    }
+
+    const maxX = window.innerWidth - draggingWindow.offsetWidth;
+    const maxY = window.innerHeight - draggingWindow.offsetHeight - 64;
+
+    const x = Math.max(0, Math.min(event.clientX - dragOffsetX, maxX));
+    const y = Math.max(0, Math.min(event.clientY - dragOffsetY, maxY));
+
+    draggingWindow.style.left = `${x}px`;
+    draggingWindow.style.top = `${y}px`;
+});
+
+document.addEventListener("mouseup", () => {
+    draggingWindow = null;
+});
 
 function loadAppContent(name, content) {
     if (name === "Settings") {
@@ -339,27 +429,30 @@ function showProfile(content) {
     }
 }
 
-function signOut() {
+function clearWindows() {
     desktop.querySelectorAll(".app-window").forEach(windowElement => {
         windowElement.remove();
     });
 
+    activeWindow = null;
+    draggingWindow = null;
+}
+
+function signOut() {
+    clearWindows();
     showLogin();
 }
 
 function restart() {
-    desktop.querySelectorAll(".app-window").forEach(windowElement => {
-        windowElement.remove();
-    });
-
+    clearWindows();
     showBootScreen();
 }
 
 function shutdown() {
     clearTimeout(bootTimer);
+    clearWindows();
     hideScreens();
 
-    bootScreen.hidden = false;
     bootScreen.replaceChildren();
 
     const message = document.createElement("div");
@@ -368,12 +461,10 @@ function shutdown() {
 
     const powerButton = document.createElement("button");
     powerButton.textContent = "Power on";
-    powerButton.addEventListener("click", () => {
-        bootScreen.innerHTML = '<div class="boot-cursor">_</div>';
-        showBootScreen();
-    });
+    powerButton.addEventListener("click", showBootScreen);
 
     bootScreen.append(message, powerButton);
+    bootScreen.hidden = false;
 }
 
 document.querySelectorAll(".start-apps button").forEach(button => {
@@ -383,6 +474,14 @@ document.querySelectorAll(".start-apps button").forEach(button => {
 });
 
 document.querySelectorAll(".desktop-shortcuts button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".desktop-shortcut").forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+    });
+
     button.addEventListener("dblclick", () => {
         openApp(button.dataset.app || button.textContent.trim());
     });
