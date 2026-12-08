@@ -1,5 +1,6 @@
 * {
     box-sizing: border-box;
+    cursor: default;
 }
 
 :root {
@@ -28,6 +29,22 @@ body {
     display: none !important;
 }
 
+button,
+a,
+.desktop-shortcut,
+.settings-sidebar button {
+    cursor: pointer;
+}
+
+input,
+textarea {
+    cursor: text;
+}
+
+select {
+    cursor: pointer;
+}
+
 #boot-screen,
 #logo-screen,
 #setup-wizard,
@@ -44,9 +61,11 @@ body {
     justify-content: flex-start;
     padding: 35px;
     background: #000000;
+    z-index: 1000;
 }
 
 .boot-cursor {
+    display: inline-block;
     color: #ffffff;
     font-family: monospace;
     font-size: 30px;
@@ -65,6 +84,34 @@ body {
     }
 }
 
+.shutdown-message {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-size: 20px;
+    text-align: center;
+}
+
+#boot-screen > button {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 28px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    background: var(--orange);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#boot-screen > button:hover {
+    background: #d96720;
+}
+
 #logo-screen {
     display: flex;
     flex-direction: column;
@@ -73,6 +120,7 @@ body {
     gap: 15px;
     background: #000000;
     text-align: center;
+    z-index: 900;
 }
 
 #logo-screen img {
@@ -111,6 +159,7 @@ body {
         radial-gradient(ellipse at 20% 20%, rgba(130, 55, 170, 0.35), transparent 55%),
         radial-gradient(ellipse at 85% 80%, rgba(240, 120, 40, 0.2), transparent 50%),
         #160d27;
+    z-index: 800;
 }
 
 .setup-content,
@@ -215,6 +264,7 @@ body {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
+    cursor: default;
 }
 
 #desktop::before,
@@ -278,13 +328,17 @@ body {
     color: white;
     background: transparent;
     text-align: center;
-    cursor: pointer;
     user-select: none;
 }
 
 .desktop-shortcut:hover {
     background: rgba(255, 255, 255, 0.13);
     border-color: rgba(255, 255, 255, 0.18);
+}
+
+.desktop-shortcut:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
 }
 
 .desktop-shortcut span:last-child {
@@ -299,6 +353,7 @@ body {
     height: 52px;
     object-fit: contain;
     filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
 }
 
 .shortcut-symbol {
@@ -314,6 +369,7 @@ body {
     box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
     font-size: 25px;
     font-weight: bold;
+    pointer-events: none;
 }
 
 #taskbar {
@@ -344,7 +400,6 @@ body {
     background: transparent;
     color: white;
     font-size: 15px;
-    cursor: pointer;
     transition: background 0.2s ease;
 }
 
@@ -352,6 +407,7 @@ body {
     width: 32px;
     height: 32px;
     object-fit: contain;
+    pointer-events: none;
 }
 
 #start-button:hover {
@@ -412,7 +468,6 @@ body {
     border-radius: 8px;
     color: white;
     background: rgba(255, 255, 255, 0.06);
-    cursor: pointer;
     text-align: left;
     transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -458,6 +513,27 @@ body {
     align-items: center;
     justify-content: space-between;
     background: #302044;
+    cursor: grab;
+    user-select: none;
+}
+
+.window-titlebar:active {
+    cursor: grabbing;
+}
+
+.window-titlebar button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.window-titlebar button:hover {
+    background: #c74444;
 }
 
 .window-content {
@@ -490,7 +566,6 @@ body {
     background: transparent;
     color: white;
     text-align: left;
-    cursor: pointer;
 }
 
 .settings-sidebar button:hover,
