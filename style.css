@@ -10,31 +10,32 @@
     --panel: rgba(25, 16, 42, 0.94);
 }
 
+html,
 body {
     margin: 0;
     width: 100%;
-    height: 100vh;
+    height: 100%;
     overflow: hidden;
+}
+
+body {
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text);
     background: var(--deep-purple);
 }
-
-/* Desktop wallpaper */
 
 #desktop {
     position: relative;
     width: 100%;
     height: 100vh;
     overflow: hidden;
-
-    background:
-        radial-gradient(ellipse at 75% 40%, rgba(240, 120, 40, 0.22), transparent 35%),
-        radial-gradient(ellipse at 20% 70%, rgba(111, 55, 170, 0.4), transparent 45%),
-        linear-gradient(135deg, #10091d, #291542 55%, #120c20);
+    isolation: isolate;
+    background-color: #10091d;
+    background-image: url("wallpaper.svg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
-
-/* Slowly swaying wallpaper effects */
 
 #desktop::before,
 #desktop::after {
@@ -44,8 +45,9 @@ body {
     height: 75vw;
     border-radius: 50%;
     filter: blur(100px);
-    opacity: 0.17;
+    opacity: 0.13;
     pointer-events: none;
+    z-index: 0;
     animation: wallpaper-sway 18s ease-in-out infinite alternate;
 }
 
@@ -72,8 +74,6 @@ body {
     }
 }
 
-/* Desktop icons */
-
 .desktop-icon {
     position: absolute;
     top: 35px;
@@ -84,6 +84,7 @@ body {
     gap: 8px;
     z-index: 2;
     cursor: pointer;
+    user-select: none;
 }
 
 .desktop-icon img {
@@ -103,6 +104,7 @@ body {
     top: 42%;
     left: 50%;
     transform: translate(-50%, -50%);
+    width: 90%;
     text-align: center;
     z-index: 1;
 }
@@ -110,14 +112,13 @@ body {
 .welcome h1 {
     font-size: clamp(28px, 4vw, 48px);
     margin-bottom: 10px;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
 }
 
 .welcome p {
     color: #d4c8e5;
     font-size: 16px;
 }
-
-/* Taskbar */
 
 #taskbar {
     position: absolute;
@@ -130,10 +131,10 @@ body {
     align-items: center;
     gap: 15px;
     z-index: 10;
-
     background: rgba(17, 10, 29, 0.94);
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 #start-button {
@@ -148,6 +149,7 @@ body {
     color: white;
     font-size: 15px;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 #start-button img {
@@ -162,15 +164,17 @@ body {
 
 #taskbar-apps {
     flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 #system-tray {
     padding: 10px 15px;
     color: white;
     font-size: 14px;
+    white-space: nowrap;
 }
-
-/* Start menu */
 
 #start-menu {
     position: absolute;
@@ -182,6 +186,7 @@ body {
     border-radius: 14px;
     background: var(--panel);
     backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.45);
     z-index: 20;
 }
@@ -210,14 +215,13 @@ body {
     background: rgba(255, 255, 255, 0.06);
     cursor: pointer;
     text-align: left;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .start-apps button:hover {
     background: rgba(240, 120, 40, 0.25);
     border-color: var(--orange);
 }
-
-/* Application windows */
 
 .app-window {
     position: absolute;
@@ -250,8 +254,6 @@ body {
     overflow: auto;
 }
 
-/* Settings */
-
 .settings-panel {
     display: flex;
     min-height: 100%;
@@ -262,6 +264,7 @@ body {
     width: 190px;
     padding: 15px;
     background: #191024;
+    flex-shrink: 0;
 }
 
 .settings-sidebar button {
@@ -284,10 +287,9 @@ body {
 
 .settings-content {
     flex: 1;
+    min-width: 0;
     padding: 25px;
 }
-
-/* Buttons and inputs */
 
 button,
 input,
@@ -302,12 +304,15 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-/* Responsive layout */
-
 @media (max-width: 600px) {
     .desktop-icon img {
         width: 120px;
         height: 120px;
+    }
+
+    .desktop-icon {
+        top: 20px;
+        left: 20px;
     }
 
     #start-menu {
@@ -315,11 +320,24 @@ select:focus-visible {
     }
 
     .app-window {
+        top: 5%;
         left: 3%;
         width: 94%;
+        height: 85%;
+        min-width: 0;
     }
 
     .settings-sidebar {
         width: 125px;
+        padding: 8px;
+    }
+
+    .settings-content {
+        padding: 15px;
+    }
+
+    #taskbar {
+        padding: 0 8px;
+        gap: 6px;
     }
 }
