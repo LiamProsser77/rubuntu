@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160d27">
+
+    <title>Welcome to Rubuntu</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="setup.css">
+</head>
+
+<body>
+
+    <main id="setup-screen">
+
+        <div class="setup-background"></div>
+
+        <section class="setup-card">
+
+            <img
+                src="rubuntu.png"
+                alt="Rubuntu logo"
+                class="setup-logo"
+            >
+
+            <!-- Welcome -->
+            <div class="setup-step active" id="welcome-step">
+
+                <h1>Welcome to Rubuntu!</h1>
+
+                <p>
+                    Your music. Your desktop.
+                    Your workspace.
+                </p>
+
+                <p>
+                    Let's get everything ready.
+                </p>
+
+                <button class="setup-next" data-next="keyboard-step">
+                    Next
+                </button>
+
+            </div>
+
+            <!-- Keyboard -->
+            <div class="setup-step" id="keyboard-step">
+
+                <h1>Choose your keyboard</h1>
+
+                <p>Select your keyboard layout.</p>
+
+                <label for="keyboard-layout">
+                    Keyboard layout
+                </label>
+
+                <select id="keyboard-layout">
+                    <option value="us" selected>English (US)</option>
+                    <option value="uk">English (UK)</option>
+                    <option value="no">Norwegian</option>
+                    <option value="de">German</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                </select>
+
+                <button class="setup-next" data-next="country-step">
+                    Next
+                </button>
+
+            </div>
+
+            <!-- Country -->
+            <div class="setup-step" id="country-step">
+
+                <h1>Where are you?</h1>
+
+                <p>Choose your country or region.</p>
+
+                <label for="country">
+                    Country or region
+                </label>
+
+                <select id="country">
+                    <option value="">Choose a country</option>
+                    <option value="US">United States</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="NO">Norway</option>
+                    <option value="CA">Canada</option>
+                    <option value="AU">Australia</option>
+                    <option value="DE">Germany</option>
+                    <option value="FR">France</option>
+                    <option value="ES">Spain</option>
+                    <option value="OTHER">Other</option>
+                </select>
+
+                <button id="finish-setup" class="setup-next">
+                    Finish setup
+                </button>
+
+            </div>
+
+            <!-- Finishing -->
+            <div class="setup-step" id="finishing-step">
+
+                <h1>You're ready!</h1>
+
+                <p>
+                    Rubuntu is getting your desktop ready.
+                </p>
+
+                <div class="setup-loader"></div>
+
+                <p class="setup-status">
+                    Starting Rubuntu...
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="setup-footer">
+            RUBUNTU
+        </footer>
+
+    </main>
+
+    <script src="setup.js"></script>
+
+</body>
+</html>
