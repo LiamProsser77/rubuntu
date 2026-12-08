@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#24143d">
+
+    <title>Rubuntu Desktop</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="desktop">
+
+        <!-- Desktop logo -->
+        <div class="desktop-icon">
+            <img src="rubuntu.png" alt="Rubuntu" width="200" height="200">
+            <span>Rubuntu</span>
+        </div>
+
+        <!-- Desktop welcome message -->
+        <section class="welcome">
+            <h1>Welcome to Rubuntu</h1>
+            <p>Your music, your desktop, your workspace.</p>
+        </section>
+
+        <!-- Taskbar -->
+        <footer id="taskbar">
+
+            <button id="start-button" type="button">
+                <img src="rubuntu.png" alt="" width="28" height="28">
+                <span>Start</span>
+            </button>
+
+            <div id="taskbar-apps"></div>
+
+            <div id="system-tray">
+                <span id="clock">12:00</span>
+            </div>
+
+        </footer>
+
+        <!-- Start menu -->
+        <nav id="start-menu" aria-label="Start menu" hidden>
+            <h2>Rubuntu</h2>
+
+            <div class="start-apps">
+                <button type="button">Firefox</button>
+                <button type="button">REAPER</button>
+                <button type="button">Files</button>
+                <button type="button">Settings</button>
+                <button type="button">Terminal</button>
+                <button type="button">LibreOffice Calc</button>
+            </div>
+        </nav>
+
+    </main>
+
+    <script src="desktop.js"></script>
+</body>
+</html>
