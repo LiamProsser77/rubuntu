@@ -7,7 +7,7 @@
     --deep-purple: #160d27;
     --orange: #f07828;
     --text: #ffffff;
-    --panel: rgba(25, 16, 42, 0.94);
+    --panel: rgba(25, 16, 42, 0.96);
 }
 
 html,
@@ -21,7 +21,187 @@ body {
 body {
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text);
-    background: var(--deep-purple);
+    background: #000000;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#boot-screen,
+#logo-screen,
+#setup-wizard,
+#login-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#boot-screen {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 35px;
+    background: #000000;
+}
+
+.boot-cursor {
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+    animation: cursor-blink 0.7s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+    0%, 49% {
+        opacity: 1;
+    }
+
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+#logo-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #000000;
+    text-align: center;
+}
+
+#logo-screen img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    animation: logo-appear 0.7s ease-out;
+}
+
+#logo-screen h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+@keyframes logo-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#setup-wizard,
+#login-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(130, 55, 170, 0.35), transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(240, 120, 40, 0.2), transparent 50%),
+        #160d27;
+}
+
+.setup-content,
+.login-content {
+    width: 100%;
+    max-width: 430px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+    background: rgba(25, 16, 42, 0.94);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.setup-content > img,
+.login-content > img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.setup-content h1,
+.login-content h1 {
+    margin: 15px 0 8px;
+    font-size: 27px;
+}
+
+.setup-content > p,
+.login-content > p {
+    color: #c9bdd8;
+    margin-bottom: 25px;
+}
+
+.setup-content form,
+.login-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.setup-content label,
+.login-content label {
+    margin-top: 5px;
+    color: #e4d9ef;
+    font-size: 14px;
+}
+
+.setup-content input,
+.setup-content select,
+.login-content input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    color: white;
+    background: #190f28;
+}
+
+.setup-content select option {
+    color: white;
+    background: #190f28;
+}
+
+.setup-content button,
+.login-content button {
+    min-height: 48px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: var(--orange);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.setup-content button:hover,
+.login-content button:hover {
+    background: #d96720;
+}
+
+#setup-error,
+#login-error {
+    min-height: 18px;
+    margin: 0;
+    color: #ff9a83;
+    font-size: 13px;
 }
 
 #desktop {
@@ -74,50 +254,66 @@ body {
     }
 }
 
-.desktop-icon {
+.desktop-shortcuts {
     position: absolute;
-    top: 35px;
-    left: 35px;
+    top: 25px;
+    left: 25px;
+    display: grid;
+    grid-template-columns: 90px 90px;
+    gap: 18px 12px;
+    z-index: 2;
+}
+
+.desktop-shortcut {
+    width: 90px;
+    min-height: 90px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    z-index: 2;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 3px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: white;
+    background: transparent;
+    text-align: center;
     cursor: pointer;
     user-select: none;
 }
 
-.desktop-icon img {
-    width: 200px;
-    height: 200px;
-    object-fit: contain;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+.desktop-shortcut:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.18);
 }
 
-.desktop-icon span {
-    font-size: 14px;
+.desktop-shortcut span:last-child {
+    max-width: 90px;
+    font-size: 12px;
     text-shadow: 0 2px 5px #000000;
+    overflow-wrap: anywhere;
 }
 
-.welcome {
-    position: absolute;
-    top: 42%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    text-align: center;
-    z-index: 1;
+.desktop-shortcut img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
 }
 
-.welcome h1 {
-    font-size: clamp(28px, 4vw, 48px);
-    margin-bottom: 10px;
-    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
-}
-
-.welcome p {
-    color: #d4c8e5;
-    font-size: 16px;
+.shortcut-symbol {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(145deg, #563477, #24143d);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+    font-size: 25px;
+    font-weight: bold;
 }
 
 #taskbar {
@@ -181,6 +377,8 @@ body {
     bottom: 76px;
     left: 15px;
     width: 340px;
+    max-height: 80vh;
+    overflow-y: auto;
     padding: 22px;
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 14px;
@@ -206,8 +404,9 @@ body {
     gap: 10px;
 }
 
-.start-apps button {
-    min-height: 55px;
+.start-apps button,
+.power-options button {
+    min-height: 48px;
     padding: 12px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
@@ -218,9 +417,19 @@ body {
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.start-apps button:hover {
+.start-apps button:hover,
+.power-options button:hover {
     background: rgba(240, 120, 40, 0.25);
     border-color: var(--orange);
+}
+
+.power-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .app-window {
@@ -231,6 +440,8 @@ body {
     height: 70%;
     min-width: 320px;
     min-height: 250px;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
@@ -240,6 +451,7 @@ body {
 }
 
 .window-titlebar {
+    flex-shrink: 0;
     height: 44px;
     padding: 0 15px;
     display: flex;
@@ -250,7 +462,8 @@ body {
 
 .window-content {
     padding: 20px;
-    height: calc(100% - 44px);
+    flex: 1;
+    min-height: 0;
     overflow: auto;
 }
 
@@ -305,14 +518,16 @@ select:focus-visible {
 }
 
 @media (max-width: 600px) {
-    .desktop-icon img {
-        width: 120px;
-        height: 120px;
+    .desktop-shortcuts {
+        top: 12px;
+        left: 12px;
+        grid-template-columns: 80px 80px;
+        gap: 8px;
     }
 
-    .desktop-icon {
-        top: 20px;
-        left: 20px;
+    .desktop-shortcut {
+        width: 80px;
+        min-height: 82px;
     }
 
     #start-menu {
@@ -339,5 +554,10 @@ select:focus-visible {
     #taskbar {
         padding: 0 8px;
         gap: 6px;
+    }
+
+    .setup-content,
+    .login-content {
+        padding: 22px;
     }
 }
