@@ -22,41 +22,42 @@
         <div class="setup-content">
             <img src="rubuntu.png" alt="Rubuntu" width="100">
             <h1>Welcome to Rubuntu</h1>
-            <p>Let's get your account ready.</p>
+            <p>Set up your account.</p>
 
             <form id="setup-form">
                 <label for="setup-name">Name</label>
-                <input
-                    id="setup-name"
-                    type="text"
-                    placeholder="Enter your name"
-                    autocomplete="name"
-                    required
-                >
+                <input id="setup-name" type="text" placeholder="Your name" autocomplete="name" required>
 
                 <label for="setup-password">Password</label>
-                <input
-                    id="setup-password"
-                    type="password"
-                    placeholder="Create a password"
-                    autocomplete="new-password"
-                    required
-                >
+                <input id="setup-password" type="password" placeholder="Create a password" autocomplete="new-password" required>
 
                 <label for="setup-password-confirm">Confirm password</label>
-                <input
-                    id="setup-password-confirm"
-                    type="password"
-                    placeholder="Confirm your password"
-                    autocomplete="new-password"
-                    required
-                >
+                <input id="setup-password-confirm" type="password" placeholder="Confirm password" autocomplete="new-password" required>
+
+                <label for="setup-country">Country</label>
+                <select id="setup-country" required>
+                    <option value="United States">United States</option>
+                    <option value="Norway">Norway</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="setup-timezone">Time zone</label>
+                <select id="setup-timezone" required>
+                    <option value="America/New_York">Eastern Time</option>
+                    <option value="America/Chicago" selected>Central Time</option>
+                    <option value="America/Denver">Mountain Time</option>
+                    <option value="America/Los_Angeles">Pacific Time</option>
+                    <option value="Europe/Oslo">Norway</option>
+                    <option value="Europe/London">United Kingdom</option>
+                    <option value="America/Toronto">Eastern Canada</option>
+                    <option value="UTC">UTC</option>
+                </select>
 
                 <p id="setup-error" role="alert"></p>
 
-                <button id="finish-setup" type="submit">
-                    Finish setup
-                </button>
+                <button id="finish-setup" type="submit">Finish setup</button>
             </form>
         </div>
     </main>
@@ -69,19 +70,11 @@
 
             <form id="login-form">
                 <label for="login-password">Password</label>
-                <input
-                    id="login-password"
-                    type="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
-                >
+                <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
 
                 <p id="login-error" role="alert"></p>
 
-                <button id="login-button" type="submit">
-                    Log in
-                </button>
+                <button id="login-button" type="submit">Log in</button>
             </form>
         </div>
     </main>
@@ -156,6 +149,12 @@
                 <button type="button" data-app="Terminal">Terminal</button>
                 <button type="button" data-app="LibreOffice Calc">LibreOffice Calc</button>
                 <button type="button" data-app="Profile">Profile</button>
+            </div>
+
+            <div class="power-options">
+                <button id="sign-out-button" type="button">Sign out</button>
+                <button id="restart-button" type="button">Restart</button>
+                <button id="shutdown-button" type="button">Shut down</button>
             </div>
         </nav>
 
