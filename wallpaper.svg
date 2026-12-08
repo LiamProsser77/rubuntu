@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1920" height="1080" viewBox="0 0 1920 1080">
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090713"/>
+      <stop offset=".45" stop-color="#201039"/>
+      <stop offset="1" stop-color="#080611"/>
+    </linearGradient>
+
+    <radialGradient id="purpleGlow">
+      <stop offset="0" stop-color="#873bcb" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#873bcb" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orangeGlow">
+      <stop offset="0" stop-color="#ff762b" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ff762b" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="blueGlow">
+      <stop offset="0" stop-color="#236dff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#236dff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="waveOne" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8139c5" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#9c4de0" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#f07828" stop-opacity=".1"/>
+    </linearGradient>
+
+    <linearGradient id="waveTwo" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1768d9" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#7842c5" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f07828" stop-opacity=".2"/>
+    </linearGradient>
+
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+
+    <filter id="smallBlur">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#background)"/>
+
+  <ellipse cx="350" cy="250" rx="550" ry="430"
+           fill="url(#purpleGlow)" filter="url(#blur)"/>
+
+  <ellipse cx="1500" cy="350" rx="600" ry="500"
+           fill="url(#orangeGlow)" filter="url(#blur)"/>
+
+  <ellipse cx="950" cy="1000" rx="650" ry="400"
+           fill="url(#blueGlow)" filter="url(#blur)"/>
+
+  <path d="M-150 720
+           C180 500 400 500 650 680
+           S1050 950 1330 700
+           S1750 400 2100 570
+           L2100 1200 L-150 1200 Z"
+        fill="url(#waveOne)" opacity=".55"/>
+
+  <path d="M-100 850
+           C220 650 450 620 700 800
+           S1120 1050 1400 790
+           S1750 550 2050 720"
+        fill="none" stroke="#a75bdf"
+        stroke-width="5" opacity=".35"/>
+
+  <path d="M-100 920
+           C250 700 480 700 740 880
+           S1150 1100 1450 870
+           S1780 650 2050 810"
+        fill="none" stroke="#f07828"
+        stroke-width="3" opacity=".3"/>
+
+  <path d="M-100 1000
+           C250 780 500 800 760 950
+           S1200 1150 1500 950
+           S1800 750 2050 900"
+        fill="none" stroke="#3289ff"
+        stroke-width="4" opacity=".25"/>
+
+  <g fill="none">
+    <circle cx="1450" cy="280" r="190"
+            stroke="#f07828" stroke-width="2" opacity=".15"/>
+    <circle cx="1450" cy="280" r="230"
+            stroke="#f07828" stroke-width="1" opacity=".1"/>
+    <circle cx="430" cy="600" r="140"
+            stroke="#a75bdf" stroke-width="2" opacity=".15"/>
+    <circle cx="430" cy="600" r="180"
+            stroke="#a75bdf" stroke-width="1" opacity=".1"/>
+  </g>
+
+ <g fill="#ffffff">
+    <circle cx="250" cy="180" r="3" opacity=".5"/>
+    <circle cx="520" cy="330" r="2" opacity=".4"/>
+    <circle cx="800" cy="150" r="3" opacity=".3"/>
+    <circle cx="1120" cy="280" r="2" opacity=".4"/>
+    <circle cx="1600" cy="180" r="3" opacity=".5"/>
+    <circle cx="1780" cy="480" r="2" opacity=".4"/>
+    <circle cx="350" cy="850" r="3" opacity=".3"/>
+    <circle cx="920" cy="750" r="2" opacity=".5"/>
+    <circle cx="1300" cy="900" r="3" opacity=".3"/>
+    <circle cx="1700" cy="850" r="2" opacity=".4"/>
+  </g>
+
+  <ellipse cx="960" cy="480" rx="700" ry="400"
+           fill="#6131a0" opacity=".08" filter="url(#smallBlur)"/>
+
+</svg>
