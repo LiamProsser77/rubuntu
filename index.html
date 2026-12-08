@@ -4,39 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#24143d">
-    <title>Rubuntu Desktop</title>
+    <title>Rubuntu</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main id="desktop">
 
-        <div class="desktop-icon" ondblclick="openApp('Home')">
-            <img src="rubuntu.png" alt="Rubuntu" width="200" height="200">
-            <span>Rubuntu</span>
+    <main id="setup-wizard">
+        <div class="setup-content">
+            <img src="rubuntu.png" alt="Rubuntu" width="100">
+            <h1>Welcome to Rubuntu</h1>
+            <p>Let's get your music desktop ready.</p>
+
+            <label for="setup-language">Language</label>
+            <select id="setup-language">
+                <option value="English">English</option>
+            </select>
+
+            <label for="setup-country">Country or region</label>
+            <select id="setup-country">
+                <option value="United States">United States</option>
+                <option value="Norway">Norway</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="setup-keyboard">Keyboard layout</label>
+            <select id="setup-keyboard">
+                <option value="US">English (US)</option>
+                <option value="UK">English (UK)</option>
+                <option value="Norwegian">Norwegian</option>
+            </select>
+
+            <button id="finish-setup" type="button">Finish setup</button>
         </div>
+    </main>
+
+    <main id="desktop" hidden>
 
         <div class="desktop-shortcuts">
-            <button class="desktop-icon" type="button" onclick="openApp('REAPER')">
-                <span>REAPER</span>
-            </button>
 
-            <button class="desktop-icon" type="button" onclick="openApp('Files')">
-                <span>Files</span>
-            </button>
-
-            <button class="desktop-icon" type="button" onclick="openApp('Home')">
+            <button class="desktop-shortcut home-shortcut" type="button" data-app="Home">
+                <img src="rubuntu.png" alt="Home" width="56" height="56">
                 <span>Home</span>
             </button>
 
-            <button class="desktop-icon" type="button" onclick="openApp('Profile')">
+            <button class="desktop-shortcut" type="button" data-app="Brave Browser">
+                <span class="shortcut-symbol">B</span>
+                <span>Brave Browser</span>
+            </button>
+
+            <button class="desktop-shortcut" type="button" data-app="REAPER">
+                <span class="shortcut-symbol">R</span>
+                <span>REAPER</span>
+            </button>
+
+            <button class="desktop-shortcut" type="button" data-app="Files">
+                <span class="shortcut-symbol">▰</span>
+                <span>Files</span>
+            </button>
+
+            <button class="desktop-shortcut" type="button" data-app="Settings">
+                <span class="shortcut-symbol">⚙</span>
+                <span>Settings</span>
+            </button>
+
+            <button class="desktop-shortcut" type="button" data-app="Terminal">
+                <span class="shortcut-symbol">›_</span>
+                <span>Terminal</span>
+            </button>
+
+            <button class="desktop-shortcut" type="button" data-app="LibreOffice Calc">
+                <span class="shortcut-symbol">▦</span>
+                <span>LibreOffice Calc</span>
+            </button>
+
+            <button class="desktop-shortcut" type="button" data-app="Profile">
+                <span class="shortcut-symbol">●</span>
                 <span>Profile</span>
             </button>
-        </div>
 
-        <section class="welcome">
-            <h1>Welcome to Rubuntu</h1>
-            <p>Your music, your desktop, your workspace.</p>
-        </section>
+        </div>
 
         <footer id="taskbar">
             <button id="start-button" type="button">
@@ -55,12 +103,13 @@
             <h2>Rubuntu</h2>
 
             <div class="start-apps">
-                <button type="button" onclick="openApp('Brave Browser')">Brave Browser</button>
-                <button type="button" onclick="openApp('REAPER')">REAPER</button>
-                <button type="button" onclick="openApp('Files')">Files</button>
-                <button type="button" onclick="openApp('Settings')">Settings</button>
-                <button type="button" onclick="openApp('Terminal')">Terminal</button>
-                <button type="button" onclick="openApp('LibreOffice Calc')">LibreOffice Calc</button>
+                <button type="button" data-app="Brave Browser">Brave Browser</button>
+                <button type="button" data-app="REAPER">REAPER</button>
+                <button type="button" data-app="Files">Files</button>
+                <button type="button" data-app="Settings">Settings</button>
+                <button type="button" data-app="Terminal">Terminal</button>
+                <button type="button" data-app="LibreOffice Calc">LibreOffice Calc</button>
+                <button type="button" data-app="Profile">Profile</button>
             </div>
         </nav>
 
