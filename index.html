@@ -3,40 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#24143d">
+    <meta name="theme-color" content="#160d27">
     <title>Rubuntu</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <main id="setup-wizard">
+    <main id="boot-screen">
+        <div class="boot-cursor">_</div>
+    </main>
+
+    <main id="logo-screen" hidden>
+        <img src="rubuntu.png" alt="Rubuntu">
+        <h1>Rubuntu</h1>
+    </main>
+
+    <main id="setup-wizard" hidden>
         <div class="setup-content">
             <img src="rubuntu.png" alt="Rubuntu" width="100">
             <h1>Welcome to Rubuntu</h1>
-            <p>Let's get your music desktop ready.</p>
+            <p>Let's get your account ready.</p>
 
-            <label for="setup-language">Language</label>
-            <select id="setup-language">
-                <option value="English">English</option>
-            </select>
+            <form id="setup-form">
+                <label for="setup-name">Name</label>
+                <input
+                    id="setup-name"
+                    type="text"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    required
+                >
 
-            <label for="setup-country">Country or region</label>
-            <select id="setup-country">
-                <option value="United States">United States</option>
-                <option value="Norway">Norway</option>
-                <option value="United Kingdom">United Kingdom</option>
-                <option value="Canada">Canada</option>
-                <option value="Other">Other</option>
-            </select>
+                <label for="setup-password">Password</label>
+                <input
+                    id="setup-password"
+                    type="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
 
-            <label for="setup-keyboard">Keyboard layout</label>
-            <select id="setup-keyboard">
-                <option value="US">English (US)</option>
-                <option value="UK">English (UK)</option>
-                <option value="Norwegian">Norwegian</option>
-            </select>
+                <label for="setup-password-confirm">Confirm password</label>
+                <input
+                    id="setup-password-confirm"
+                    type="password"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    required
+                >
 
-            <button id="finish-setup" type="button">Finish setup</button>
+                <p id="setup-error" role="alert"></p>
+
+                <button id="finish-setup" type="submit">
+                    Finish setup
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <main id="login-screen" hidden>
+        <div class="login-content">
+            <img src="rubuntu.png" alt="Rubuntu" width="100">
+            <h1>Welcome back</h1>
+            <p id="login-username"></p>
+
+            <form id="login-form">
+                <label for="login-password">Password</label>
+                <input
+                    id="login-password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <p id="login-error" role="alert"></p>
+
+                <button id="login-button" type="submit">
+                    Log in
+                </button>
+            </form>
         </div>
     </main>
 
@@ -60,27 +106,27 @@
             </button>
 
             <button class="desktop-shortcut" type="button" data-app="Files">
-                <span class="shortcut-symbol">▰</span>
+                <span class="shortcut-symbol">F</span>
                 <span>Files</span>
             </button>
 
             <button class="desktop-shortcut" type="button" data-app="Settings">
-                <span class="shortcut-symbol">⚙</span>
+                <span class="shortcut-symbol">S</span>
                 <span>Settings</span>
             </button>
 
             <button class="desktop-shortcut" type="button" data-app="Terminal">
-                <span class="shortcut-symbol">›_</span>
+                <span class="shortcut-symbol">_</span>
                 <span>Terminal</span>
             </button>
 
             <button class="desktop-shortcut" type="button" data-app="LibreOffice Calc">
-                <span class="shortcut-symbol">▦</span>
+                <span class="shortcut-symbol">C</span>
                 <span>LibreOffice Calc</span>
             </button>
 
             <button class="desktop-shortcut" type="button" data-app="Profile">
-                <span class="shortcut-symbol">●</span>
+                <span class="shortcut-symbol">P</span>
                 <span>Profile</span>
             </button>
 
